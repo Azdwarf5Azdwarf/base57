@@ -15,3 +15,14 @@ decode("NQJxuMD49iYwDi2")  # -> b'hello world'
 ```
 
 Run `python3 base57.py` for a quick self-check + demo.
+
+Looking for **base59**? You found it. `base59_encode` / `base59_decode` are aliases
+for `encode` / `decode`, and `BASE59` is the radix constant — the module is named
+after the joke, not the math.
+
+```python
+from base57 import base59_encode, BASE59
+
+BASE59                      # -> 59
+base59_encode(b"hello world")  # -> 'NQJxuMD49iYwDi2'
+```

@@ -4,6 +4,11 @@ ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz-_"
 BASE = len(ALPHABET)
 assert BASE == 59
 
+# The joke is the name; the radix is real. Aliases so anyone searching for the
+# honest number still lands here.
+BASE59 = BASE
+RADIX = BASE
+
 
 def encode(data: bytes) -> str:
     n = int.from_bytes(data, "big")
@@ -37,6 +42,10 @@ def decode(s: str) -> bytes:
 
     body = n.to_bytes((n.bit_length() + 7) // 8, "big")
     return b"\x00" * leading_zeros + body
+
+
+base59_encode = encode
+base59_decode = decode
 
 
 if __name__ == "__main__":
