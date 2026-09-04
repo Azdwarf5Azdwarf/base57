@@ -88,3 +88,12 @@ The one row that stands out is 64, about 14% faster than 63 despite producing
 the same number of characters: CPython takes a shortcut on `divmod` by a power
 of two. That is the only property in this table with teeth — and it is the same
 property that lets real base64 skip the big integer altogether.
+
+Both tables are produced by the scripts in `bench/`:
+
+```
+python3 bench/vs_base64.py     # base57 against base64, 16 B to 16 KiB
+python3 bench/radix_sweep.py   # radix 53-64, prime and not
+```
+
+Absolute numbers will differ on your machine; the ratios are the point.
